@@ -20,7 +20,7 @@ if (shot) setupShot(shot);
 attachInput(canvas, state, {
   onPress(p) {
     ensureAudio();
-    if (state.shotMode) return;
+    if (state.shotMode || state.paused) return;
     if (state.phase === 'title') {
       playClick(state.muted);
       state.score = [0, 0];
@@ -55,7 +55,7 @@ attachInput(canvas, state, {
     }
   },
   onRelease() {
-    if (state.shotMode) return;
+    if (state.shotMode || state.paused) return;
     if (state.phase === 'aim' && state.charging) {
       state.charging = false;
       playRelease(state.muted);
@@ -71,6 +71,28 @@ attachInput(canvas, state, {
     if (state.muted) setRumble(0, false, true);
     say(state, state.muted ? 'Sound off' : 'Sound on');
   },
+  onTogglePause() {
+    if (state.shotMode || state.phase === 'title') return;
+    state.paused = !state.paused;
+    if (state.paused) {
+      // Let go of anything held, so resuming starts from a clean grip:
+      // no half-charged throw, no phantom sweeping from a released mouse.
+      state.charging = false;
+      state.sweeping = false;
+      state.brush.active = false;
+      setRumble(0, false, state.muted);
+    }
+    say(state, state.paused ? 'Paused — press P to resume' : 'Back on the ice');
+  },
+  onRestart() {
+    if (state.shotMode) return;
+    ensureAudio();
+    playClick(state.muted);
+    const muted = state.muted;
+    Object.assign(state, newMatch());
+    state.muted = muted;
+    startEnd(state);
+  },
 });
 
 let last = performance.now();
@@ -85,6 +107,9 @@ requestAnimationFrame(frame);
 
 function update(dt) {
   if (state.shotMode) { state.time += dt * 0.25; return; }
+  // Paused: physics, the AI timer, charging and effects all hold still.
+  // frame() still refreshes `last`, so resuming gets no time jump.
+  if (state.paused) return;
   stepFx(state, dt);
 
   if (state.phase === 'aim' && state.charging) {

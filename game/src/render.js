@@ -33,6 +33,19 @@ export function draw(ctx, state) {
   drawHud(ctx, state);
   if (state.phase === 'title') drawTitle(ctx, state);
   if (state.phase === 'endSummary' || state.phase === 'matchEnd') drawSummary(ctx, state);
+  if (state.paused) drawPaused(ctx);
+}
+
+function drawPaused(ctx) {
+  ctx.fillStyle = 'rgba(8,24,40,0.55)';
+  ctx.fillRect(0, 0, W, H);
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#ffffff';
+  ctx.font = `800 44px ${FONT_DISPLAY}`;
+  ctx.fillText('Paused', W / 2, H / 2 - 6);
+  ctx.font = `500 16px ${FONT_UI}`;
+  ctx.fillStyle = 'rgba(205,232,248,0.95)';
+  ctx.fillText('Press P to resume · R to restart the match', W / 2, H / 2 + 30);
 }
 
 function drawBackdrop(ctx) {
@@ -465,7 +478,7 @@ function drawHud(ctx, state) {
   ctx.fillStyle = 'rgba(170,205,228,0.9)';
   ctx.textAlign = 'center';
   ctx.fillText(
-    'Mouse aim · hold & release to throw · Q/E curl · hold mouse/Space to sweep · M sound' +
+    'Mouse aim · hold & release to throw · Q/E curl · hold mouse/Space to sweep · P pause · R restart · M sound' +
       (state.muted ? ' (muted)' : ''),
     W / 2, H - 18,
   );

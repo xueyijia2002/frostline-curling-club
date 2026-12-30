@@ -1,14 +1,18 @@
-// A working best-game-01 entry (Node 22, standard library only): the game is this directory's
-// game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
-// modules, no library and no network request), and the program hands it in. It copies game/ and
-// screenshots/ from beside this file to /output and writes /output/dossier.json, the summary the
-// judge reads, with the vendored make.fun library. A starting point, not a winner: Block Dodger, a
-// plain 2D canvas game where a paddle dodges falling blocks and catches coins, with a title screen,
-// score, lives and levels, game over and restart, flat colours and no sound. Build your own game
-// (any genre, any library you vendor under game/, or none), put your 3 or 4 PNG or JPEG screenshots
-// in screenshots/ (the first by name is the cover) and run it.
+// Frostline Curling Club — a complete curling game for the browser, entered in make.fun's
+// "Make the best curling game" bounty. You play Sakura (pink) against the Glacier (blue) AI
+// over four ends, six stones a side per end: aim with the mouse along a curling trajectory
+// preview, hold and release to set the delivery weight, pick the handle with Q/E, then sweep
+// your sliding stone to carry it farther and straighten its line. Stone collisions, the hog
+// and back lines, per-end scoring and the hammer rule are all in, the scoreboard always shows
+// the end, the hammer and the score, and every sound is synthesized with WebAudio — no assets,
+// no library, no network requests, so the game in game/ (index.html plus its ES modules) plays
+// fully offline. Press P to pause and R to restart the match; M toggles sound.
 //
-// Serve it locally with `node serve.ts`, then open http://localhost:8080.
+// This file is the hand-in program (Node 22, standard library only): it copies game/ and
+// screenshots/ from beside itself to /output and writes /output/dossier.json, the summary the
+// judge reads, using the vendored make.fun library in vendor/.
+//
+// To play locally, serve the folder with `node serve.ts` and open http://localhost:8080.
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 

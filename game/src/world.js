@@ -48,6 +48,7 @@ export function newMatch() {
     summary: null,         // {title, lines[]} for end/match overlays
     lastScorer: -1,
     time: 0,
+    paused: false,
     muted: false,
     shotMode: null,
   };

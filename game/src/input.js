@@ -82,6 +82,10 @@ export function attachInput(canvas, state, handlers) {
       if (state.phase === 'aim') state.aimPower = clamp(state.aimPower - 0.02, 0, 1);
     } else if (key === 'm') {
       handlers.onToggleMute();
+    } else if (key === 'p') {
+      handlers.onTogglePause();
+    } else if (key === 'r') {
+      handlers.onRestart();
     }
   });
 

@@ -6,7 +6,7 @@
 
 Frostline Curling Club is a complete, original curling game that plays offline in a desktop browser: Sakura pink against a Glacier blue AI over four ends, with mouse aiming and a curling trajectory preview, hold-to-charge delivery weight, handle direction, sweeping that carries the stone farther and straightens its curl, stone collisions, hog and back line rules, per-end scoring and the hammer rule. Sound is synthesized with WebAudio; no assets or network requests are needed.
 
-Controls: move the mouse to aim, hold and release to throw, Q/E set the curl direction, hold the mouse or Space while the stone slides to sweep, M mutes.
+Controls: move the mouse to aim, hold and release to throw, Q/E set the curl direction, hold the mouse or Space while the stone slides to sweep, P pauses/resumes, R restarts the match, M mutes.
 
 ## Run it
 
